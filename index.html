@@ -4,44 +4,33 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portafolio PCB - Sebastian Cerron</title>
-  
-  <!-- Visor 3D -->
+
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 
   <style>
-    html { scroll-behavior: smooth; }
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 960px; margin: 40px auto; padding: 0 20px; background: #0f172a; color: #f8fafc; line-height: 1.5; }
-    header { margin-bottom: 32px; border-bottom: 1px solid #334155; padding-bottom: 16px; }
-    header h1 { margin: 0 0 8px 0; font-size: 28px; }
-    header p { margin: 0 0 16px 0; color: #94a3b8; }
-    
-    /* Navegación entre placas */
-    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
-    .nav-pill { padding: 6px 14px; background: #1e293b; border: 1px solid #334155; color: #38bdf8; text-decoration: none; border-radius: 999px; font-size: 13px; font-weight: 600; transition: 0.2s; }
-    .nav-pill:hover { background: #0284c7; color: #ffffff; border-color: #38bdf8; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 980px; margin: 40px auto; padding: 0 20px; background: #0f172a; color: #f8fafc; line-height: 1.5; }
+    header { margin-bottom: 24px; border-bottom: 1px solid #334155; padding-bottom: 20px; }
+    header h1 { margin: 0 0 6px 0; font-size: 28px; }
+    header p { margin: 0 0 18px 0; color: #94a3b8; }
 
-    .card { background: #1e293b; border-radius: 12px; padding: 24px; border: 1px solid #334155; margin-bottom: 32px; }
-    .badge { display: inline-block; background: #0284c7; color: #e0f2fe; font-size: 12px; padding: 4px 10px; border-radius: 999px; font-weight: 600; margin-bottom: 10px; }
-    .badge-slave { background: #7c3aed; color: #ede9fe; }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav-pill { padding: 8px 16px; background: #1e293b; border: 1px solid #334155; color: #cbd5e1; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .nav-pill:hover { border-color: #38bdf8; color: #ffffff; }
+    .nav-pill.active { background: #0284c7; border-color: #38bdf8; color: #ffffff; }
+
+    .card { background: #1e293b; border-radius: 12px; padding: 24px; border: 1px solid #334155; }
+    .badge { display: inline-block; font-size: 12px; padding: 4px 10px; border-radius: 999px; font-weight: 600; margin-bottom: 10px; color: #ffffff; }
     h2 { margin: 0 0 8px 0; }
+    .desc { margin: 0; color: #cbd5e1; }
     h3 { margin-top: 28px; margin-bottom: 12px; color: #e2e8f0; border-top: 1px solid #334155; padding-top: 20px; }
-    
-    /* Visor 3D */
-    model-viewer { width: 100%; height: 480px; border: 1px solid #334155; border-radius: 8px; background-color: #0b1120; margin: 12px 0; }
+
+    model-viewer { width: 100%; height: 500px; border: 1px solid #334155; border-radius: 8px; background-color: #0b1120; margin: 12px 0; }
     .error-msg { display: none; background: #450a0a; border: 1px solid #dc2626; color: #fecaca; padding: 12px 16px; border-radius: 8px; font-size: 14px; margin-top: 8px; }
 
-    /* Selector de capas 2D */
-    .layer-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    .tab-btn { padding: 8px 16px; background: #334155; color: #e2e8f0; border: 1px solid #475569; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; transition: 0.2s; }
-    .tab-btn:hover { background: #475569; }
-    .tab-btn.active { background: #0284c7; border-color: #38bdf8; color: #ffffff; }
-    .layer-viewer { width: 100%; min-height: 320px; background: #090d16; border: 1px solid #334155; border-radius: 8px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .layer-viewer img { max-width: 100%; max-height: 520px; height: auto; display: block; border-radius: 4px; }
-
-    /* Esquemático y botones */
-    .pdf-box { width: 100%; height: 600px; border: 1px solid #334155; border-radius: 8px; background: #ffffff; margin: 12px 0; }
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
-    .btn { display: inline-block; padding: 10px 18px; background: #3b82f6; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 14px; }
+    .pdf-box { width: 100%; height: 640px; border: 1px solid #334155; border-radius: 8px; background: #ffffff; margin: 12px 0; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+    .btn { display: inline-block; padding: 10px 18px; background: #3b82f6; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 14px; }
     .btn:hover { background: #2563eb; }
     .btn-secondary { background: #475569; }
     .btn-secondary:hover { background: #64748b; }
@@ -50,142 +39,135 @@
 <body>
   <header>
     <h1>Sebastian Cerron — Diseño Electrónico & PCB</h1>
-    <p>Portafolio de hardware, layouts multicapa y archivos de manufactura.</p>
-    <nav class="nav-links">
-      <a href="#proyecto-1" class="nav-pill">1. PCB Master</a>
-      <a href="#proyecto-2" class="nav-pill">2. PCB Slave</a>
-    </nav>
+    <p>Portafolio de hardware: vistas 3D interactivas y esquemáticos electrónicos.</p>
+    <nav class="nav-links" id="menu-placas"></nav>
   </header>
 
-  <!-- PROYECTO 1: PCB MASTER -->
-  <div class="card" id="proyecto-1">
-    <span class="badge">PCB 4 Capas • EasyEDA Pro</span>
-    <h2>PCB Master</h2>
-    <p>Placa principal con diseño multicapa, planos internos (G1/G2), máscara antisoldante y archivos listos para ensamblaje SMT.</p>
+  <main class="card">
+    <span id="pcb-badge" class="badge"></span>
+    <h2 id="pcb-titulo"></h2>
+    <p id="pcb-desc" class="desc"></p>
 
-    <!-- 1. Visor 3D -->
     <h3>Vista 3D Interactiva</h3>
-    <model-viewer 
-      src="pcb_master/1_3D_Master.glb" 
-      alt="Modelo 3D de PCB Master"
-      camera-controls 
-      auto-rotate 
-      shadow-intensity="1"
-      data-error-box="error-3d-p1">
+    <model-viewer
+      id="visor-3d"
+      src=""
+      alt="Modelo 3D de PCB"
+      camera-controls
+      auto-rotate
+      shadow-intensity="1">
     </model-viewer>
-    <div id="error-3d-p1" class="error-msg"></div>
+    <div id="error-3d" class="error-msg"></div>
 
-    <!-- 2. Inspección de Capas 2D (se muestra automáticamente si existen los .png) -->
-    <div id="sec-capas-p1">
-      <h3>Inspección de Capas (Layout 2D)</h3>
-      <div class="layer-tabs">
-        <button class="tab-btn active" onclick="cambiarCapa('img-p1', 'error-capa-p1', 'pcb_master/capa_top.png', this)">Top Layer (L1)</button>
-        <button class="tab-btn" onclick="cambiarCapa('img-p1', 'error-capa-p1', 'pcb_master/capa_in1.png', this)">Inner 1 (G1)</button>
-        <button class="tab-btn" onclick="cambiarCapa('img-p1', 'error-capa-p1', 'pcb_master/capa_in2.png', this)">Inner 2 (G2)</button>
-        <button class="tab-btn" onclick="cambiarCapa('img-p1', 'error-capa-p1', 'pcb_master/capa_bot.png', this)">Bottom Layer (L4)</button>
-      </div>
-      <div class="layer-viewer">
-        <img id="img-p1" src="pcb_master/capa_top.png" data-inicial="true" alt="Capa de PCB Master" onerror="manejarErrorImagen(this, 'error-capa-p1', 'sec-capas-p1')">
-        <div id="error-capa-p1" class="error-msg"></div>
-      </div>
-    </div>
-
-    <!-- 3. Esquemático -->
     <h3>Esquemático del Circuito</h3>
-    <iframe class="pdf-box" src="pcb_master/1_Esquematico_Master.pdf"></iframe>
+    <iframe id="visor-pdf" class="pdf-box" src=""></iframe>
 
-    <!-- 4. Descargas -->
     <div class="actions">
-      <a href="pcb_master/1_Gerber_Master.zip" class="btn" download>Descargar Gerbers (.zip)</a>
-      <a href="https://365.altium.com/files/D053EE5B-0289-4594-9D2B-D2C471632D5E" class="btn btn-secondary" target="_blank" rel="noopener">Abrir en Altium 365</a>
-      <a href="pcb_master/1_Esquematico_Master.pdf" class="btn btn-secondary" target="_blank" rel="noopener">Abrir Esquemático en pestaña nueva</a>
+      <a id="btn-abrir-pdf" href="" class="btn" target="_blank" rel="noopener">Abrir Esquemático en pestaña nueva</a>
+      <a id="btn-descargar-pdf" href="" class="btn btn-secondary" download>Descargar Esquemático (.pdf)</a>
     </div>
-  </div>
-
-  <!-- PROYECTO 2: PCB SLAVE -->
-  <div class="card" id="proyecto-2">
-    <span class="badge badge-slave">Nodo Esclavo • EasyEDA Pro</span>
-    <h2>PCB Slave</h2>
-    <p>Placa esclava diseñada para comunicación con el módulo Master, con documentación esquemática, modelo 3D y archivos Gerber listos para fabricación.</p>
-
-    <!-- 1. Visor 3D -->
-    <h3>Vista 3D Interactiva</h3>
-    <model-viewer 
-      src="pcb_slave/2_3D_Slave.glb" 
-      alt="Modelo 3D de PCB Slave"
-      camera-controls 
-      auto-rotate 
-      shadow-intensity="1"
-      data-error-box="error-3d-p2">
-    </model-viewer>
-    <div id="error-3d-p2" class="error-msg"></div>
-
-    <!-- 2. Inspección de Capas 2D (se muestra automáticamente si existen los .png) -->
-    <div id="sec-capas-p2">
-      <h3>Inspección de Capas (Layout 2D)</h3>
-      <div class="layer-tabs">
-        <button class="tab-btn active" onclick="cambiarCapa('img-p2', 'error-capa-p2', 'pcb_slave/capa_top.png', this)">Top Layer (L1)</button>
-        <button class="tab-btn" onclick="cambiarCapa('img-p2', 'error-capa-p2', 'pcb_slave/capa_in1.png', this)">Inner 1 (G1)</button>
-        <button class="tab-btn" onclick="cambiarCapa('img-p2', 'error-capa-p2', 'pcb_slave/capa_in2.png', this)">Inner 2 (G2)</button>
-        <button class="tab-btn" onclick="cambiarCapa('img-p2', 'error-capa-p2', 'pcb_slave/capa_bot.png', this)">Bottom Layer (L4)</button>
-      </div>
-      <div class="layer-viewer">
-        <img id="img-p2" src="pcb_slave/capa_top.png" data-inicial="true" alt="Capa de PCB Slave" onerror="manejarErrorImagen(this, 'error-capa-p2', 'sec-capas-p2')">
-        <div id="error-capa-p2" class="error-msg"></div>
-      </div>
-    </div>
-
-    <!-- 3. Esquemático -->
-    <h3>Esquemático del Circuito</h3>
-    <iframe class="pdf-box" src="pcb_slave/2_Esquematico_Slave.pdf"></iframe>
-
-    <!-- 4. Descargas -->
-    <div class="actions">
-      <a href="pcb_slave/2_Gerber_Slave.zip" class="btn" download>Descargar Gerbers (.zip)</a>
-      <!-- Si luego subes la placa Slave a Altium 365, descomenta la siguiente línea y pega tu enlace: -->
-      <!-- <a href="TU_ENLACE_ALTIUM_SLAVE" class="btn btn-secondary" target="_blank" rel="noopener">Abrir en Altium 365</a> -->
-      <a href="pcb_slave/2_Esquematico_Slave.pdf" class="btn btn-secondary" target="_blank" rel="noopener">Abrir Esquemático en pestaña nueva</a>
-    </div>
-  </div>
+  </main>
 
   <script>
-    // Cambio de capa independiente por proyecto
-    function cambiarCapa(idImg, idError, archivo, boton) {
-      const img = document.getElementById(idImg);
-      const cajaError = document.getElementById(idError);
-
-      img.dataset.inicial = 'false';
-      cajaError.style.display = 'none';
-      img.style.display = 'block';
-      img.src = archivo;
-
-      boton.parentElement.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-      boton.classList.add('active');
-    }
-
-    // Si aún no hay PNGs subidos, oculta la sección 2D sin mostrar error; si falta solo una capa secundaria, avisa
-    function manejarErrorImagen(img, idError, idSeccion) {
-      if (img.dataset.inicial === 'true') {
-        const seccion = document.getElementById(idSeccion);
-        if (seccion) seccion.style.display = 'none';
-        return;
+    const proyectos = [
+      {
+        id: "master",
+        nombre: "PCB Master",
+        badge: "Placa 1 • Control Principal",
+        colorBadge: "#0284c7",
+        descripcion: "Placa principal del sistema con diseño multicapa y documentación esquemática.",
+        glb: "pcb_master/1_3D_Master.glb",
+        pdf: "pcb_master/1_Esquematico_Master.pdf"
+      },
+      {
+        id: "slave",
+        nombre: "PCB Slave",
+        badge: "Placa 2 • Nodo Esclavo",
+        colorBadge: "#7c3aed",
+        descripcion: "Placa esclava diseñada para comunicación e integración con el módulo Master.",
+        glb: "pcb_slave/2_3D_Slave.glb",
+        pdf: "pcb_slave/2_Esquematico_Slave.pdf"
+      },
+      {
+        id: "pps18",
+        nombre: "PCB PPS18",
+        badge: "Placa 3 • Etapa de Potencia / PPS",
+        colorBadge: "#059669",
+        descripcion: "Módulo PPS18 con modelado 3D y documentación esquemática completa.",
+        glb: "pcb_pps/3_3D_PPS18.glb",
+        pdf: "pcb_pps/3_Esquematico_PPS18.pdf"
+      },
+      {
+        id: "sonoflash",
+        nombre: "PCB Sonoflash",
+        badge: "Placa 4 • Sonoflash",
+        colorBadge: "#d97706",
+        descripcion: "Diseño electrónico del módulo Sonoflash con vista 3D interactiva y esquemático.",
+        glb: "pcb_sonoflash/4_3D_Sonoflash.glb",
+        pdf: "pcb_sonoflash/4_Esquematico_Sonoflash.pdf"
+      },
+      {
+        id: "ac-ac",
+        nombre: "PCB AC-AC",
+        badge: "Placa 5 • Etapa AC-AC",
+        colorBadge: "#dc2626",
+        descripcion: "Etapa de potencia y acondicionamiento AC-AC con modelado 3D y esquemático.",
+        glb: "pcb_ac-ac/5_3D_AC-AC.glb",
+        pdf: "pcb_ac-ac/5_Esquematico_AC-AC.pdf"
       }
-      img.style.display = 'none';
-      const cajaError = document.getElementById(idError);
-      cajaError.textContent = `No se encontró la imagen: ${img.getAttribute('src')}. Verifica que el archivo exista en GitHub con ese nombre exacto.`;
-      cajaError.style.display = 'block';
+    ];
+
+    const menu = document.getElementById("menu-placas");
+    const badge = document.getElementById("pcb-badge");
+    const titulo = document.getElementById("pcb-titulo");
+    const desc = document.getElementById("pcb-desc");
+    const visor3d = document.getElementById("visor-3d");
+    const error3d = document.getElementById("error-3d");
+    const visorPdf = document.getElementById("visor-pdf");
+    const btnAbrirPdf = document.getElementById("btn-abrir-pdf");
+    const btnDescargarPdf = document.getElementById("btn-descargar-pdf");
+
+    proyectos.forEach((p, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "nav-pill";
+      btn.dataset.id = p.id;
+      btn.textContent = `${idx + 1}. ${p.nombre}`;
+      btn.addEventListener("click", () => seleccionarProyecto(p.id));
+      menu.appendChild(btn);
+    });
+
+    function seleccionarProyecto(id) {
+      const p = proyectos.find(item => item.id === id) || proyectos[0];
+
+      menu.querySelectorAll(".nav-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.id === p.id);
+      });
+
+      badge.textContent = p.badge;
+      badge.style.background = p.colorBadge;
+      titulo.textContent = p.nombre;
+      desc.textContent = p.descripcion;
+
+      error3d.style.display = "none";
+      visor3d.setAttribute("src", p.glb);
+      visor3d.setAttribute("alt", `Modelo 3D de ${p.nombre}`);
+
+      visorPdf.src = p.pdf;
+      btnAbrirPdf.href = p.pdf;
+      btnDescargarPdf.href = p.pdf;
+
+      history.replaceState(null, "", `#${p.id}`);
     }
 
-    // Aviso automático si algún modelo 3D (.glb) falla al cargar
-    document.querySelectorAll('model-viewer').forEach(visor => {
-      visor.addEventListener('error', () => {
-        const cajaError = document.getElementById(visor.dataset.errorBox);
-        if (cajaError) {
-          cajaError.textContent = `No se pudo cargar el modelo 3D: ${visor.getAttribute('src')}. Verifica la ruta o abre la web desde GitHub Pages.`;
-          cajaError.style.display = 'block';
-        }
-      });
+    visor3d.addEventListener("error", () => {
+      const ruta = visor3d.getAttribute("src");
+      if (!ruta) return;
+      error3d.textContent = `No se pudo cargar el modelo 3D: ${ruta}`;
+      error3d.style.display = "block";
     });
+
+    const inicial = window.location.hash.replace("#", "") || proyectos[0].id;
+    seleccionarProyecto(inicial);
   </script>
 </body>
 </html>

@@ -7,32 +7,38 @@
   
   <!-- Visor 3D -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
-  
-  <!-- Lector automático de Gerber (.zip) y generador de capas SVG -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <script src="https://unpkg.com/pcb-stackup@4.1.0/dist/pcb-stackup.min.js"></script>
 
   <style>
+    html { scroll-behavior: smooth; }
     body { font-family: system-ui, -apple-system, sans-serif; max-width: 960px; margin: 40px auto; padding: 0 20px; background: #0f172a; color: #f8fafc; line-height: 1.5; }
     header { margin-bottom: 32px; border-bottom: 1px solid #334155; padding-bottom: 16px; }
     header h1 { margin: 0 0 8px 0; font-size: 28px; }
-    header p { margin: 0; color: #94a3b8; }
+    header p { margin: 0 0 16px 0; color: #94a3b8; }
+    
+    /* Navegación entre placas */
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav-pill { padding: 6px 14px; background: #1e293b; border: 1px solid #334155; color: #38bdf8; text-decoration: none; border-radius: 999px; font-size: 13px; font-weight: 600; transition: 0.2s; }
+    .nav-pill:hover { background: #0284c7; color: #ffffff; border-color: #38bdf8; }
+
     .card { background: #1e293b; border-radius: 12px; padding: 24px; border: 1px solid #334155; margin-bottom: 32px; }
     .badge { display: inline-block; background: #0284c7; color: #e0f2fe; font-size: 12px; padding: 4px 10px; border-radius: 999px; font-weight: 600; margin-bottom: 10px; }
+    .badge-slave { background: #7c3aed; color: #ede9fe; }
     h2 { margin: 0 0 8px 0; }
     h3 { margin-top: 28px; margin-bottom: 12px; color: #e2e8f0; border-top: 1px solid #334155; padding-top: 20px; }
-    model-viewer { width: 100%; height: 480px; border: 1px solid #334155; border-radius: 8px; background-color: #0b1120; margin: 12px 0; }
     
-    /* Controles de capas generados desde Gerber */
+    /* Visor 3D */
+    model-viewer { width: 100%; height: 480px; border: 1px solid #334155; border-radius: 8px; background-color: #0b1120; margin: 12px 0; }
+    .error-msg { display: none; background: #450a0a; border: 1px solid #dc2626; color: #fecaca; padding: 12px 16px; border-radius: 8px; font-size: 14px; margin-top: 8px; }
+
+    /* Selector de capas 2D */
     .layer-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    .tab-btn { padding: 7px 14px; background: #334155; color: #e2e8f0; border: 1px solid #475569; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; transition: 0.2s; }
+    .tab-btn { padding: 8px 16px; background: #334155; color: #e2e8f0; border: 1px solid #475569; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; transition: 0.2s; }
     .tab-btn:hover { background: #475569; }
     .tab-btn.active { background: #0284c7; border-color: #38bdf8; color: #ffffff; }
-    
-    .gerber-viewer { width: 100%; min-height: 360px; background: #090d16; border: 1px solid #334155; border-radius: 8px; padding: 16px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .gerber-viewer svg { max-width: 100%; max-height: 500px; height: auto; width: auto; }
-    .status-msg { color: #94a3b8; font-size: 14px; }
+    .layer-viewer { width: 100%; min-height: 320px; background: #090d16; border: 1px solid #334155; border-radius: 8px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .layer-viewer img { max-width: 100%; max-height: 520px; height: auto; display: block; border-radius: 4px; }
 
+    /* Esquemático y botones */
     .pdf-box { width: 100%; height: 600px; border: 1px solid #334155; border-radius: 8px; background: #ffffff; margin: 12px 0; }
     .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
     .btn { display: inline-block; padding: 10px 18px; background: #3b82f6; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 14px; }
@@ -45,23 +51,43 @@
   <header>
     <h1>Sebastian Cerron — Diseño Electrónico & PCB</h1>
     <p>Portafolio de hardware, layouts multicapa y archivos de manufactura.</p>
+    <nav class="nav-links">
+      <a href="#proyecto-1" class="nav-pill">1. PCB Master</a>
+      <a href="#proyecto-2" class="nav-pill">2. PCB Slave</a>
+    </nav>
   </header>
 
   <!-- PROYECTO 1: PCB MASTER -->
   <div class="card" id="proyecto-1">
     <span class="badge">PCB 4 Capas • EasyEDA Pro</span>
     <h2>PCB Master</h2>
-    <p>Diseño multicapa con planos internos (G1/G2), máscara antisoldante y archivos listos para ensamblaje SMT.</p>
+    <p>Placa principal con diseño multicapa, planos internos (G1/G2), máscara antisoldante y archivos listos para ensamblaje SMT.</p>
 
     <!-- 1. Visor 3D -->
     <h3>Vista 3D Interactiva</h3>
-    <model-viewer src="pcb_master/1_3D_Master.glb" camera-controls auto-rotate shadow-intensity="1"></model-viewer>
+    <model-viewer 
+      src="pcb_master/1_3D_Master.glb" 
+      alt="Modelo 3D de PCB Master"
+      camera-controls 
+      auto-rotate 
+      shadow-intensity="1"
+      data-error-box="error-3d-p1">
+    </model-viewer>
+    <div id="error-3d-p1" class="error-msg"></div>
 
-    <!-- 2. Visor Automático de Capas desde Gerber (.zip) -->
-    <h3>Inspección de Capas (Renderizado directo desde Gerber)</h3>
-    <div class="layer-tabs" id="tabs-p1"></div>
-    <div class="gerber-viewer" id="visor-p1">
-      <span class="status-msg">Leyendo archivos Gerber y generando capas...</span>
+    <!-- 2. Inspección de Capas 2D (se muestra automáticamente si existen los .png) -->
+    <div id="sec-capas-p1">
+      <h3>Inspección de Capas (Layout 2D)</h3>
+      <div class="layer-tabs">
+        <button class="tab-btn active" onclick="cambiarCapa('img-p1', 'error-capa-p1', 'pcb_master/capa_top.png', this)">Top Layer (L1)</button>
+        <button class="tab-btn" onclick="cambiarCapa('img-p1', 'error-capa-p1', 'pcb_master/capa_in1.png', this)">Inner 1 (G1)</button>
+        <button class="tab-btn" onclick="cambiarCapa('img-p1', 'error-capa-p1', 'pcb_master/capa_in2.png', this)">Inner 2 (G2)</button>
+        <button class="tab-btn" onclick="cambiarCapa('img-p1', 'error-capa-p1', 'pcb_master/capa_bot.png', this)">Bottom Layer (L4)</button>
+      </div>
+      <div class="layer-viewer">
+        <img id="img-p1" src="pcb_master/capa_top.png" data-inicial="true" alt="Capa de PCB Master" onerror="manejarErrorImagen(this, 'error-capa-p1', 'sec-capas-p1')">
+        <div id="error-capa-p1" class="error-msg"></div>
+      </div>
     </div>
 
     <!-- 3. Esquemático -->
@@ -71,71 +97,95 @@
     <!-- 4. Descargas -->
     <div class="actions">
       <a href="pcb_master/1_Gerber_Master.zip" class="btn" download>Descargar Gerbers (.zip)</a>
-      <a href="https://365.altium.com/files/D053EE5B-0289-4594-9D2B-D2C471632D5E" class="btn btn-secondary" target="_blank">Abrir en Altium 365</a>
-      <a href="pcb_master/1_Esquematico_Master.pdf" class="btn btn-secondary" target="_blank">Abrir Esquemático en pestaña nueva</a>
+      <a href="https://365.altium.com/files/D053EE5B-0289-4594-9D2B-D2C471632D5E" class="btn btn-secondary" target="_blank" rel="noopener">Abrir en Altium 365</a>
+      <a href="pcb_master/1_Esquematico_Master.pdf" class="btn btn-secondary" target="_blank" rel="noopener">Abrir Esquemático en pestaña nueva</a>
+    </div>
+  </div>
+
+  <!-- PROYECTO 2: PCB SLAVE -->
+  <div class="card" id="proyecto-2">
+    <span class="badge badge-slave">Nodo Esclavo • EasyEDA Pro</span>
+    <h2>PCB Slave</h2>
+    <p>Placa esclava diseñada para comunicación con el módulo Master, con documentación esquemática, modelo 3D y archivos Gerber listos para fabricación.</p>
+
+    <!-- 1. Visor 3D -->
+    <h3>Vista 3D Interactiva</h3>
+    <model-viewer 
+      src="pcb_slave/2_3D_Slave.glb" 
+      alt="Modelo 3D de PCB Slave"
+      camera-controls 
+      auto-rotate 
+      shadow-intensity="1"
+      data-error-box="error-3d-p2">
+    </model-viewer>
+    <div id="error-3d-p2" class="error-msg"></div>
+
+    <!-- 2. Inspección de Capas 2D (se muestra automáticamente si existen los .png) -->
+    <div id="sec-capas-p2">
+      <h3>Inspección de Capas (Layout 2D)</h3>
+      <div class="layer-tabs">
+        <button class="tab-btn active" onclick="cambiarCapa('img-p2', 'error-capa-p2', 'pcb_slave/capa_top.png', this)">Top Layer (L1)</button>
+        <button class="tab-btn" onclick="cambiarCapa('img-p2', 'error-capa-p2', 'pcb_slave/capa_in1.png', this)">Inner 1 (G1)</button>
+        <button class="tab-btn" onclick="cambiarCapa('img-p2', 'error-capa-p2', 'pcb_slave/capa_in2.png', this)">Inner 2 (G2)</button>
+        <button class="tab-btn" onclick="cambiarCapa('img-p2', 'error-capa-p2', 'pcb_slave/capa_bot.png', this)">Bottom Layer (L4)</button>
+      </div>
+      <div class="layer-viewer">
+        <img id="img-p2" src="pcb_slave/capa_top.png" data-inicial="true" alt="Capa de PCB Slave" onerror="manejarErrorImagen(this, 'error-capa-p2', 'sec-capas-p2')">
+        <div id="error-capa-p2" class="error-msg"></div>
+      </div>
+    </div>
+
+    <!-- 3. Esquemático -->
+    <h3>Esquemático del Circuito</h3>
+    <iframe class="pdf-box" src="pcb_slave/2_Esquematico_Slave.pdf"></iframe>
+
+    <!-- 4. Descargas -->
+    <div class="actions">
+      <a href="pcb_slave/2_Gerber_Slave.zip" class="btn" download>Descargar Gerbers (.zip)</a>
+      <!-- Si luego subes la placa Slave a Altium 365, descomenta la siguiente línea y pega tu enlace: -->
+      <!-- <a href="TU_ENLACE_ALTIUM_SLAVE" class="btn btn-secondary" target="_blank" rel="noopener">Abrir en Altium 365</a> -->
+      <a href="pcb_slave/2_Esquematico_Slave.pdf" class="btn btn-secondary" target="_blank" rel="noopener">Abrir Esquemático en pestaña nueva</a>
     </div>
   </div>
 
   <script>
-    async function cargarGerberEnVisor(urlZip, idTabs, idVisor) {
-      const contenedorTabs = document.getElementById(idTabs);
-      const contenedorVisor = document.getElementById(idVisor);
+    // Cambio de capa independiente por proyecto
+    function cambiarCapa(idImg, idError, archivo, boton) {
+      const img = document.getElementById(idImg);
+      const cajaError = document.getElementById(idError);
 
-      try {
-        const respuesta = await fetch(urlZip);
-        if (!respuesta.ok) throw new Error("No se encontró el archivo ZIP en: " + urlZip);
-        const buffer = await respuesta.arrayBuffer();
-        const zip = await JSZip.loadAsync(buffer);
+      img.dataset.inicial = 'false';
+      cajaError.style.display = 'none';
+      img.style.display = 'block';
+      img.src = archivo;
 
-        const archivosGerber = [];
-        for (const [ruta, archivo] of Object.entries(zip.files)) {
-          if (!archivo.dir && !ruta.startsWith('__MACOSX')) {
-            const nombreLimpio = ruta.split('/').pop();
-            const contenido = await archivo.async('string');
-            archivosGerber.push({ filename: nombreLimpio, gerber: contenido });
-          }
-        }
-
-        const stackup = await pcbStackup(archivosGerber, {
-          color: { sm: 'rgba(14, 116, 144, 0.85)', cu: '#d97706', cf: '#eab308', ss: '#f8fafc' }
-        });
-
-        const vistas = [
-          { nombre: 'Vista Top Completa', svg: stackup.top.svg },
-          { nombre: 'Vista Bottom Completa', svg: stackup.bottom.svg }
-        ];
-
-        stackup.layers.forEach(capa => {
-          vistas.push({
-            nombre: `${capa.filename} (${capa.type})`,
-            svg: capa.svg
-          });
-        });
-
-        contenedorTabs.innerHTML = '';
-        vistas.forEach((vista, indice) => {
-          const btn = document.createElement('button');
-          btn.className = 'tab-btn' + (indice === 0 ? ' active' : '');
-          btn.textContent = vista.nombre;
-          btn.onclick = () => {
-            contenedorVisor.innerHTML = vista.svg;
-            contenedorTabs.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-          };
-          contenedorTabs.appendChild(btn);
-        });
-
-        if (vistas.length > 0) {
-          contenedorVisor.innerHTML = vistas[0].svg;
-        }
-
-      } catch (error) {
-        console.error(error);
-        contenedorVisor.innerHTML = '<span class="status-msg">Error al procesar el archivo Gerber. Verifica que la ruta del .zip exista en GitHub.</span>';
-      }
+      boton.parentElement.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      boton.classList.add('active');
     }
 
-    cargarGerberEnVisor('pcb_master/1_Gerber_Master.zip', 'tabs-p1', 'visor-p1');
+    // Si aún no hay PNGs subidos, oculta la sección 2D sin mostrar error; si falta solo una capa secundaria, avisa
+    function manejarErrorImagen(img, idError, idSeccion) {
+      if (img.dataset.inicial === 'true') {
+        const seccion = document.getElementById(idSeccion);
+        if (seccion) seccion.style.display = 'none';
+        return;
+      }
+      img.style.display = 'none';
+      const cajaError = document.getElementById(idError);
+      cajaError.textContent = `No se encontró la imagen: ${img.getAttribute('src')}. Verifica que el archivo exista en GitHub con ese nombre exacto.`;
+      cajaError.style.display = 'block';
+    }
+
+    // Aviso automático si algún modelo 3D (.glb) falla al cargar
+    document.querySelectorAll('model-viewer').forEach(visor => {
+      visor.addEventListener('error', () => {
+        const cajaError = document.getElementById(visor.dataset.errorBox);
+        if (cajaError) {
+          cajaError.textContent = `No se pudo cargar el modelo 3D: ${visor.getAttribute('src')}. Verifica la ruta o abre la web desde GitHub Pages.`;
+          cajaError.style.display = 'block';
+        }
+      });
+    });
   </script>
 </body>
 </html>

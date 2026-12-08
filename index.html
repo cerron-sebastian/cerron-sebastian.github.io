@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Portafolio de Diseño PCB</title>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; background: #0f172a; color: #f8fafc; }
+    .card { background: #1e293b; border-radius: 12px; padding: 24px; border: 1px solid #334155; }
+    model-viewer { width: 100%; height: 450px; background-color: #0b1120; border-radius: 8px; }
+    .btn { display: inline-block; margin-top: 16px; padding: 10px 18px; background: #3b82f6; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Controlador de Motor Brushless (4 Capas)</h2>
+    <p>Diseño con impedancia controlada, etapa de potencia de 20A y aislamiento galvánico.</p>
+    
+    <!-- Visor 3D interactivo -->
+    <model-viewer src="placa.glb" camera-controls auto-rotate shadow-intensity="1"></model-viewer>
+    
+    <!-- Descarga directa de archivos -->
+    <a href="gerbers.zip" class="btn" download>Descargar Gerbers (.zip)</a>
+    <a href="esquematico.pdf" class="btn" style="background:#475569;" target="_blank">Ver Esquemático (PDF)</a>
+  </div>
+</body>
+</html>
